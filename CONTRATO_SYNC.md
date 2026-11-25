@@ -510,11 +510,17 @@ Cola de pendientes: `sync_dirty (entidad, uuid, operacion)`. Conflictos: `sync_c
 
 ```text
 sincronizar():
-    asegurar_sesion()                                 # auth-with-password o auth-refresh
+    asegurar_sesion()                                 # siempre primero; ver sección 6
     para col en [canchas_sync, camisetas_sync, botines_sync, partidos_sync]:
         bajar(col)
     para col en [canchas_sync, camisetas_sync, botines_sync, partidos_sync]:
         subir(col)
+
+asegurar_sesion():                                    # antes de tocar cursores o cola
+    resp = POST users/auth-refresh (Authorization: token actual)
+    si resp 200: guardar resp.token (y resp.record.id); seguir
+    si resp 401 o 403: estado = "sesión vencida"; cortar el sync; pedir login
+    si 5xx o error de red: cortar el sync
 
 bajar(col):
     (X, Y) = cursor[col]                              # ("", "") la primera vez
@@ -588,11 +594,30 @@ En ambos casos se borra el registro de conflicto.
 
 ## 6. Errores HTTP
 
+### Sesión: cada sync empieza con `auth-refresh`
+
+PocketBase (comprobado con 0.40.6) **no** responde 401 en las rutas de registros cuando el token está vencido o es inválido. Trata la petición como anónima y las reglas `owner = @request.auth.id` filtran todo:
+
+| Ruta con token vencido o inválido | Respuesta real |
+|---|---|
+| `GET col/records` (list) | 200 con `items: []` |
+| `GET` / `PATCH col/records/{id}` | 404 |
+| `POST col/records` | 400 `"Failed to create record."` con `data {}` |
+| `POST /api/collections/users/auth-refresh` | **401** |
+
+Si el cliente confiara en el 401 de los registros, con un token vencido la bajada terminaría vacía sin avisar y la subida fallaría con mensajes engañosos. Por eso cada sync empieza con `POST /api/collections/users/auth-refresh` y el token actual:
+
+- **200:** se guarda el token nuevo (`token`) y se sigue con la sync.
+- **401 o 403:** se corta la sync **antes** de tocar cursores o la cola de pendientes. El estado queda en "sesión vencida" y se pide volver a iniciar sesión (`auth-with-password`).
+- **5xx o error de red:** se corta la sync, igual que en la tabla de abajo.
+
+Las ramas de "401 en registros" de la tabla quedan como defensa, pero ya no son el mecanismo principal.
+
 | Respuesta | Cuándo | Qué hace el cliente |
 |---|---|---|
 | 400 por unicidad (`validation_not_unique` en `uuid`/`owner`) | POST de un uuid que ya existe para ese owner | GET por `filter=uuid="U"` y se repite el pendiente como PATCH, con el chequeo de conflicto. Solo una vez |
 | 400 de validación (otro campo) | `updated_at_client` mal formado, `schema_version < 2`, payload de más de 2 MB | El pendiente queda en `error` con el mensaje. No se reintenta en bucle y se sigue con los demás |
-| 401 | Token vencido o inválido | Se renueva la sesión (`POST /api/collections/users/auth-refresh` o `auth-with-password`) y se reintenta **una** vez. Si vuelve a fallar, se corta el sync sin mover cursores |
+| 401 en registros | Defensa: PB no lo devuelve con un token vencido (ver arriba) | Se renueva la sesión (`POST /api/collections/users/auth-refresh` o `auth-with-password`) y se reintenta **una** vez. Si vuelve a fallar, se corta el sync sin mover cursores |
 | 403 | Reglas que no se cumplen (por ejemplo, owner ajeno en un create) | Pendiente en `error`; es un bug del cliente |
 | 404 en GET/PATCH por id | El `remoto_id` guardado no existe o no es del usuario | Se olvida `remoto_id` y se hace POST |
 | 5xx o error de red | | Se corta el sync. Los pendientes quedan y el cursor queda en la última página aplicada |

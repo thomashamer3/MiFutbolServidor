@@ -202,6 +202,18 @@ try {
     $m.uuid = [guid]::NewGuid().ToString(); $m.schema_version = 1
     $r = Invoke-Pb POST '/api/collections/partidos_sync/records' $m -Token $A.Token
     Test-Check 'i) schema_version 1 -> 400' ($r.Status -eq 400) "status $($r.Status)"
+
+    # j) sesion (contrato, seccion 6): solo auth-refresh da 401 con un token invalido;
+    #    los registros responden como anonimo (list 200 vacio), por eso la sync empieza con auth-refresh
+    $r = Invoke-Pb POST '/api/collections/users/auth-refresh' -Token 'token-basura'
+    Test-Check 'j) auth-refresh con token basura -> 401' ($r.Status -eq 401) "status $($r.Status)"
+    $r = Invoke-Pb POST '/api/collections/users/auth-refresh' -Token $A.Token
+    $nuevo = if ($r.Status -eq 200) { $r.Json.token } else { '' }
+    Test-Check 'j) auth-refresh con token valido -> 200 y token' ($nuevo -and $r.Json.record.id -eq $A.Id) "status $($r.Status)"
+    $l = Invoke-Pb GET '/api/collections/partidos_sync/records?perPage=1' -Token $nuevo
+    Test-Check 'j) el token renovado sirve' ($l.Status -eq 200 -and @($l.Json.items).Count -eq 1) "status $($l.Status)"
+    $l = Invoke-Pb GET '/api/collections/partidos_sync/records?perPage=1' -Token 'token-basura'
+    Test-Check 'j) list con token basura -> 200 vacio (no 401)' ($l.Status -eq 200 -and @($l.Json.items).Count -eq 0) "status $($l.Status)"
 }
 catch {
     Write-Host "FAIL error inesperado: $_" -ForegroundColor Red
