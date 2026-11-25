@@ -291,7 +291,7 @@ Columnas de partido que no viajan:
 - `mes_anio` (C/R): se deriva de `fecha_hora`.
 - `equipo_id` (I): los equipos no se sincronizan.
 - `origen` (I): metadato local.
-- `estado` borrador/finalizado (I): ver preguntas abiertas.
+- `estado` borrador/finalizado (I): un borrador **no se sube**. Ionic lo encola recién cuando pasa a finalizado, y un partido que baja siempre se guarda como finalizado.
 
 ---
 
