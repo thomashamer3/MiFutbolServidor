@@ -1,0 +1,11 @@
+# Binario de PocketBase (se copia a mano, ver README)
+pocketbase.exe
+
+# Datos locales de PocketBase
+pb_data/
+
+# Carpetas temporales
+tmp/
+temp/
+*.tmp
+*.log
