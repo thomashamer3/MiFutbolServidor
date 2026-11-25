@@ -1,0 +1,22 @@
+{
+  "uuid": "5c2a9e47-81d3-4f6b-a0e2-7d9b3c4f1a58",
+  "deleted": false,
+  "updated_at_client": "2026-11-21T09:10:00.001Z",
+  "schema_version": 2,
+  "payload": {
+    "nombre": "Boca Juniors 2025 Titular",
+    "color_principal": "Azul",
+    "color_secundario": "Amarillo",
+    "marca": "Adidas",
+    "modelo": "Authentic",
+    "temporada": "2025",
+    "estado_fisico": "Muy buena",
+    "fecha_compra": "2025-03-14",
+    "costo_centavos": 12999000,
+    "observaciones": "Talle M, parche de la Libertadores",
+    "proveedor": "Tienda oficial",
+    "fue_regalo": true,
+    "regalo_de": "Tío Carlos",
+    "activa": false
+  }
+}

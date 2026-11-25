@@ -1,0 +1,11 @@
+{
+  "uuid": "7f0c2d93-6a1b-4c58-9e7d-1b3a5f8c2e90",
+  "deleted": false,
+  "updated_at_client": "2026-11-23T12:00:00.000Z",
+  "schema_version": 2,
+  "payload": {
+    "fecha_hora": "2026-11-23T10:15",
+    "goles": 0,
+    "asistencias": 0
+  }
+}

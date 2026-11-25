@@ -1,0 +1,33 @@
+{
+  "uuid": "0b7e3c1a-5d2f-4a8e-9c61-2f4d8a1b6e37",
+  "deleted": false,
+  "updated_at_client": "2026-11-20T18:45:12.345Z",
+  "schema_version": 2,
+  "payload": {
+    "nombre": "Complejo La Bombonera del Sur",
+    "telefono": "+54 11 4555-1234",
+    "direccion": "Av. Hipólito Yrigoyen 4200",
+    "localidad": "Lanús",
+    "latitud": -34.7062,
+    "longitud": -58.3915,
+    "tipo_cancha": ["futbol_5", "futbol_7"],
+    "superficie": ["sintetico"],
+    "techada_estado": "si",
+    "tiene_iluminacion": true,
+    "horario_apertura_min": 540,
+    "horario_cierre_min": 1410,
+    "precio_hora_dia_centavos": 4500000,
+    "precio_hora_noche_centavos": 5200000,
+    "tiene_vestuarios": true,
+    "tiene_duchas": true,
+    "tiene_buffet": true,
+    "tiene_estacionamiento": true,
+    "cantidad_canchas": 4,
+    "tiene_grabacion": true,
+    "tiene_marcador": true,
+    "estado": "Habilitada",
+    "descripcion": "Césped renovado en 2026, buffet con parrilla",
+    "contacto_alt": "@labomboneradelsur",
+    "activa": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "uuid": "e3f81b62-4c97-4d05-b8a1-96c2d7e0f413",
+  "deleted": false,
+  "updated_at_client": "2026-11-21T09:12:30.500Z",
+  "schema_version": 2,
+  "payload": {
+    "nombre": "Predator Accuracy.1",
+    "marca": "Adidas",
+    "modelo": "Predator Accuracy.1 FG",
+    "talla": "42",
+    "superficie": "Césped natural",
+    "estado_fisico": "Usado, suela gastada",
+    "fecha_compra": "2024-08-02",
+    "costo_centavos": 18990000,
+    "activa": false
+  }
+}
