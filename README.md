@@ -6,6 +6,7 @@ y MiFutbolR, que sincronizan canchas, camisetas, botines y partidos contra un
 
 - `pb_migrations/`: esquema del servidor (4 colecciones `*_sync`). Se aplica solo al arrancar.
 - `CONTRATO_SYNC.md`: [contrato de sync v2](CONTRATO_SYNC.md), con reglas, campos por entidad, enums y el algoritmo.
+- `MANUAL_USUARIO.md`: [guía de uso para el usuario final](MANUAL_USUARIO.md) (arranque, cuentas y cómo sincronizar desde cada app).
 - `fixtures/`: registros golden v2 que usan los tests de compatibilidad de los clientes.
 - `scripts/`: arranque y verificación.
 
