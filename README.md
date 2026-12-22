@@ -43,3 +43,13 @@ las migraciones y sube los fixtures con dos usuarios. Comprueba:
 - la validación de `updated_at_client`.
 
 Termina con código distinto de 0 si algo falla y siempre limpia lo que creó.
+
+## Licencia
+
+Copyright (C) 2026 Thomas Hamer.
+
+Este proyecto se distribuye bajo la **GNU General Public License v3.0** (ver
+[LICENSE](LICENSE)): se puede usar, estudiar, modificar y redistribuir, y las
+versiones modificadas que se publiquen deben conservar la misma licencia.
+
+PocketBase no se incluye en el repositorio y conserva su propia licencia MIT.
